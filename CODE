@@ -1,0 +1,132 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// Structure to store MCQ details
+struct Question {
+    string text;
+    string options[4];
+    int correctOption; // 1, 2, 3, or 4
+};
+
+// Function to conduct a specific level
+bool runLevel(string levelName, Question questions[], int size) {
+    int score = 0;
+    int choice;
+
+    cout << "\n========================================" << endl;
+    cout << "--- STARTING: " << levelName << " ---" << endl;
+    cout << "========================================" << endl;
+
+    for (int i = 0; i < size; i++) {
+        cout << "\nQ" << (i + 1) << ": " << questions[i].text << endl;
+        for (int j = 0; j < 4; j++) {
+            cout << "  " << (j + 1) << ". " << questions[i].options[j] << endl;
+        }
+        cout << "Your answer (1-4): ";
+        cin >> choice;
+
+        if (choice == questions[i].correctOption) {
+            cout << ">> Correct!" << endl;
+            score++;
+        } else {
+            cout << ">> Incorrect!" << endl;
+        }
+    }
+
+    cout << "\n" << levelName << " Finished! Score: " << score << "/" << size << endl;
+    
+    // Passing criteria: Must get at least 3 correct to proceed
+    if (score >= 3) {
+        cout << "CONGRATULATIONS! You passed this level." << endl;
+        return true;
+    } else {
+        cout << "FAILED! You need at least 3 correct answers to proceed." << endl;
+        return false;
+    }
+}
+
+int main() {
+    // 1. Database of Questions using Arrays of Structs
+    Question level1[5] = {
+        {"Where is the canteen located?", {"Admin Block", "Near Library", "Lab Block", "Mech Block"}, 2},
+        {"What is the name of campus Wi-Fi?", {"Student_Net", "pragati_wifi", "College_Admin", "My_Wifi"}, 2},
+        {"Which day is the Library closed?", {"Saturday", "Sunday", "Friday", "None"}, 4},
+        {"Color of the college bus?", {"White", "Blue", "Yellow", "Red"}, 3},
+        {"How many floors are in the Library?", {"4", "3", "2", "1"}, 3}
+    };
+
+    Question level2[5] = {
+        {"Who is our DS Professor?", {"Prof.Avinash", "Prof.Subbaroa", "prof. Reddy", "Prof. Gupta"}, 1},
+        {"What is our class strength?", {"60", "65", "70", "75"}, 2},
+        {"Our classroom number is?", {"G16", "G15", "G12", "G14"}, 2},
+        {"Which lab is on Friday?", {"C++ Lab", "English", "Chemistry", "Workshop"}, 4},
+        {"Current Class Teacher?", {"Prof. Avinash", "Prof. Sai Lakshmi", "Prof. Subbaroa", "Prof. Amuluyam"}, 1}
+    };
+
+    // 2. Voting Variables
+    string candidates[2] = {"Candidate for CR", "Candidate for GR"};
+    int votes[2] = {0, 0}; 
+    int totalStudents = 65;
+
+    cout << "--- Welcome to the Class Election Portal ---" << endl;
+
+    // 3. Game/Quiz Logic with Level Progression
+    bool passedL1 = runLevel("LEVEL 1: CAMPUS KNOWLEDGE", level1, 5);
+    
+    if (passedL1) {
+        bool passedL2 = runLevel("LEVEL 2: CLASS DETAILS", level2, 5);
+        
+        if (passedL2) {
+            // 4. Voting Section (Unlocked only after passing levels)
+            cout << "\n****************************************" << endl;
+            cout << "VOTING BOOTH UNLOCKED!" << endl;
+            cout << "****************************************" << endl;
+            cout << "1. Vote for " << candidates[0] << endl;
+            cout << "2. Vote for " << candidates[1] << endl;
+            
+            int numVoters;
+            cout << "\nEnter number of students voting: ";
+            cin >> numVoters;
+
+            for (int i = 0; i < numVoters; i++) {
+            int voteChoice;
+            cout << "\nStudent " << (i + 1) << ", enter your vote (1-2): ";
+            cin >> voteChoice;
+
+            if (voteChoice == 1 || voteChoice == 2) {
+            votes[voteChoice - 1]++;
+            cout << "Vote recorded!" << endl;
+           } else {
+        cout << "Invalid vote, skipped!" << endl;
+    }
+}
+    }
+
+    // 5. Final Result Display (Usually for Admin)
+    cout << "\n--- Current Election Standings ---" << endl;
+    for (int i = 0; i < 2; i++) {
+        cout << candidates[i] << ": " << votes[i] << " votes" << endl;
+    }
+cout << "\n--- Election Analysis ---" << endl;
+
+int totalVotes = votes[0] + votes[1];
+
+for (int i = 0; i < 2; i++) {
+    float percentage = (totalVotes > 0) ? (votes[i] * 100.0 / totalVotes) : 0;
+    cout << candidates[i] << ": " << votes[i] 
+         << " votes (" << percentage << "%)" << endl;
+}
+
+// Determine winner
+if (votes[0] > votes[1]) {
+    cout << "\nWinner: " << candidates[0] << endl;
+} else if (votes[1] > votes[0]) {
+    cout << "\nWinner: " << candidates[1] << endl;
+} else {
+    cout << "\nIt's a tie!" << endl;
+}
+    return 0;
+  }
+}
